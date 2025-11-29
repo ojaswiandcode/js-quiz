@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Console Quiz</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        p {
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: #555;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .code-note {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #777;
+            background: #eee;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>JavaScript Console Quiz</h1>
+        <p>
+            This quiz uses <code>prompt()</code> and <code>alert()</code> to interact with you. 
+            Click the button below to start the function, or open your browser console (F12), 
+            copy the script, and run it there.
+        </p>
+        
+        <button onclick="runQuiz()">Start Quiz</button>
+
+        <div class="code-note">
+            // Logic is located inside the &lt;script&gt; tags
+        </div>
+    </div>
+
+    <script>
+        // ---------------------------------------------------------
+        // STUDENT ASSIGNMENT: JAVASCRIPT CONSOLE QUIZ
+        // ---------------------------------------------------------
+
+        // 1. Quiz Questions Array
+        // We create an array of objects. Each object holds a question and the correct answer.
+        const quizQuestions = [
+            { 
+                question: "Who was the mother of pandavas?", 
+                answer: "kunti" 
+            },
+            { 
+                question: "Where did the Mahabharat war take place?", 
+                answer: "kurukshetra" 
+            },
+            { 
+                question: "Who gave the teachings of the Bhagavad Gita?", 
+                answer: "krishna" 
+            },
+            { 
+                question: "Who was the eldest Pandava?", 
+                answer: "yudhisthir" 
+            },
+            { 
+                question: "Who was the greatest archer among the Pandavas?", 
+                answer: "arjun" 
+            }
+        ];
+
+        // 2. Function to Run the Quiz
+        function runQuiz() {
+            // 3. Score Initialization
+            // We start the score at 0.
+            let score = 0;
+
+            console.log("Quiz Started!"); // Optional log to console
+
+            // 4. Loop Through Questions
+            // We use a for loop to iterate over the quizQuestions array.
+            for (let i = 0; i < quizQuestions.length; i++) {
+                
+                // Get the current question object
+                let currentItem = quizQuestions[i];
+
+                // 5. Prompt for User Input
+                // prompt() pauses execution and asks the user for input.
+                let userAnswer = prompt(currentItem.question);
+
+                // Handle case where user clicks "Cancel" in the prompt
+                if (userAnswer === null) {
+                    alert("Quiz cancelled by user.");
+                    return; // Exit the function immediately
+                }
+
+                // 6. Normalize the Input
+                // Convert to lowercase and remove leading/trailing whitespace
+                let normalizedInput = userAnswer.toLowerCase().trim();
+                let normalizedCorrectAnswer = currentItem.answer.toLowerCase();
+
+                // 7. Check the Answer
+                // Compare the normalized input with the correct answer
+                if (normalizedInput === normalizedCorrectAnswer) {
+                    // Correct Case
+                    score++; // Increment score
+                    
+                    // 8. Provide Immediate Feedback (Correct)
+                    alert("Correct! Good job.");
+                } else {
+                    // Incorrect Case
+                    // 8. Provide Immediate Feedback (Wrong)
+                    alert("Wrong! The correct answer was: " + currentItem.answer);
+                }
+            }
+
+            // 9. Display the Final Score
+            // Calculate percentage (optional) and show final result
+            let finalMessage = "Game Over!\n\n" + 
+                               "You scored: " + score + " out of " + quizQuestions.length;
+            
+            alert(finalMessage);
+            console.log("Final Score:", score);
+        }
+
+        // To run this automatically in a purely console environment, 
+        // you would uncomment the line below:
+        // runQuiz();
+    </script>
+</body>
+</html>
